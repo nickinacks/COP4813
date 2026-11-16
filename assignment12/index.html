@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Comparison of five content management systems including WordPress, Drupal, Joomla, Shopify, and Wix.">
+
+    <meta name="author" content="Nicholas Laskoski">
+
+    <title>Assignment 12 | CMS Comparison</title>
+
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Content Management Systems</h1>
+        <p>Assignment 12 – CMS Research and Comparison</p>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <ul>
+            <li>
+                <a href="../index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="../about.html">About Me</a>
+            </li>
+
+            <li>
+                <a href="../assignments.html">My Assignments</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <!-- Introduction -->
+
+        <section>
+            <h2>Project Overview</h2>
+
+            <p>
+                A Content Management System (CMS) is software
+                that allows users to create, organize, manage,
+                and publish website content without having to
+                manually code every page.
+            </p>
+
+            <p>
+                For this assignment, I researched five
+                content management systems:
+                WordPress, Drupal, Joomla, Shopify, and Wix.
+            </p>
+
+            <p>
+                The comparison examines the organizations
+                supporting each system, their technology
+                stacks, major capabilities, limitations,
+                and example websites.
+            </p>
+
+            <p>
+                The research information is stored in an
+                external JSON file. JavaScript loads that
+                data and dynamically generates the
+                comparison table.
+            </p>
+        </section>
+
+        <!-- Comparison Table -->
+
+        <section>
+            <h2>CMS Comparison Table</h2>
+
+            <p>
+                Use the search box to filter the table by
+                CMS name, technology, capabilities, or
+                limitations.
+            </p>
+
+            <div class="search-container">
+                <label for="cms-search">
+                    Search Content Management Systems
+                </label>
+
+                <input
+                    type="search"
+                    id="cms-search"
+                    placeholder="Search CMS, technology, features..."
+                    autocomplete="off"
+                >
+
+                <button
+                    type="button"
+                    id="clear-search">
+                    Clear Search
+                </button>
+            </div>
+
+            <p id="results-count" aria-live="polite">
+                Loading CMS data...
+            </p>
+
+            <div class="table-wrapper">
+
+                <table class="cms-table">
+                    <caption>
+                        Comparison of Five Content Management Systems
+                    </caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">System</th>
+                            <th scope="col">Produced/Sold by</th>
+                            <th scope="col">Technology Base</th>
+                            <th scope="col">Major Capabilities</th>
+                            <th scope="col">Major Limitations</th>
+                            <th scope="col">Example Site</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="cms-table-body">
+                        <!-- JavaScript generates table rows here -->
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+        <!-- Research and Development -->
+
+        <section>
+            <h2>Research and Development</h2>
+
+            <p>
+                The comparison data was organized into a
+                JSON structure containing the name,
+                support information, technology stack,
+                capabilities, limitations, example site,
+                and research sources for each CMS.
+            </p>
+
+            <p>
+                JavaScript uses the Fetch API to retrieve
+                the JSON file and dynamically create the
+                table rows and cells.
+            </p>
+
+            <p>
+                The search feature uses JavaScript events
+                to update the visible table rows without
+                requiring a page reload.
+            </p>
+
+            <p>
+                Research links are provided within the
+                dynamically generated table so readers
+                can explore the official documentation
+                and supporting resources.
+            </p>
+        </section>
+
+        <!-- Conclusion -->
+
+        <section>
+            <h2>Conclusion</h2>
+
+            <p>
+                Each content management system offers
+                different advantages depending on the
+                needs of the website.
+            </p>
+
+            <p>
+                WordPress provides a large ecosystem of
+                themes and plugins. Drupal offers advanced
+                content organization and permissions.
+                Joomla provides flexible content management
+                with built-in multilingual support.
+            </p>
+
+            <p>
+                Shopify focuses on e-commerce, while Wix
+                provides a visual website-building
+                experience with managed hosting.
+            </p>
+
+            <p>
+                This assignment demonstrated how external
+                JSON data and JavaScript can be used to
+                create and update website content dynamically.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Created by Nicholas Laskoski</p>
+        <p>COP4813 Web Programming – Assignment 12</p>
+    </footer>
+
+</body>
+</html>

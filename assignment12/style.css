@@ -1,0 +1,258 @@
+
+/* Assignment 12 - CMS Comparison */
+
+/* General page improvements */
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    margin-bottom: 25px;
+}
+
+section h2 {
+    color: #1f5f99;
+}
+
+/* Search box */
+
+.search-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    padding: 18px;
+    background: #eef5fb;
+    border: 1px solid #c8dce9;
+    border-radius: 10px;
+}
+
+.search-container label {
+    width: 100%;
+    font-weight: bold;
+    color: #163f63;
+}
+
+.search-container input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px;
+    border: 1px solid #9bbbd2;
+    border-radius: 8px;
+    font: inherit;
+    background: #ffffff;
+}
+
+.search-container input:focus {
+    outline: 3px solid #b7d9f4;
+    border-color: #1f5f99;
+}
+
+.search-container button {
+    background: #1f5f99;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+.search-container button:hover {
+    background: #163f63;
+}
+
+.search-container button:focus-visible {
+    outline: 3px solid #e0a526;
+    outline-offset: 3px;
+}
+
+#results-count {
+    color: #536779;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+/* Table container */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #d5e3ee;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+/* CMS comparison table */
+
+.cms-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    background: #ffffff;
+    font-size: 0.92rem;
+}
+
+.cms-table caption {
+    padding: 15px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #163f63;
+    background: #eaf4ff;
+    text-align: left;
+}
+
+.cms-table thead {
+    background: #1f5f99;
+    color: #ffffff;
+}
+
+.cms-table th {
+    padding: 15px;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid #d5e3ee;
+    font-weight: bold;
+}
+
+.cms-table td {
+    padding: 15px;
+    vertical-align: top;
+    border: 1px solid #d5e3ee;
+    line-height: 1.5;
+}
+
+.cms-table tbody tr:nth-child(even) {
+    background: #f2f7fb;
+}
+
+.cms-table tbody tr:hover {
+    background: #eaf4ff;
+}
+
+/* CMS names */
+
+.cms-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #163f63;
+}
+
+/* Technology details */
+
+.tech-item {
+    margin-bottom: 8px;
+}
+
+.tech-item strong {
+    display: block;
+    color: #163f63;
+    font-size: 0.85rem;
+}
+
+/* Capabilities and limitations */
+
+.cms-list {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.cms-list li {
+    margin-bottom: 8px;
+}
+
+.cms-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Example website and research links */
+
+.example-link {
+    display: inline-block;
+    color: #1f5f99;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.example-link:hover {
+    color: #163f63;
+    text-decoration: underline;
+}
+
+.source-links {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #d5e3ee;
+}
+
+.source-links strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #163f63;
+}
+
+.source-links a {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+}
+
+/* Empty and error messages */
+
+.table-message {
+    text-align: center;
+    padding: 25px;
+    color: #536779;
+    font-style: italic;
+}
+
+/* Responsive tablet layout */
+
+@media (max-width: 768px) {
+    main {
+        width: 100%;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .search-container {
+        padding: 15px;
+    }
+
+    .cms-table {
+        font-size: 0.88rem;
+    }
+
+    .cms-table th,
+    .cms-table td {
+        padding: 12px;
+    }
+}
+
+/* Responsive phone layout */
+
+@media (max-width: 480px) {
+    .search-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-container input,
+    .search-container button {
+        width: 100%;
+    }
+
+    .cms-table caption {
+        font-size: 1rem;
+    }
+
+    .table-wrapper {
+        margin-top: 10px;
+    }
+}

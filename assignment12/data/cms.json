@@ -1,0 +1,189 @@
+
+{
+  "assignment": "Assignment 12 - Content Management Systems",
+  "description": "Comparison of five content management systems, their technologies, capabilities, limitations, and example websites.",
+  "systems": [
+    {
+      "name": "WordPress",
+      "support": "Open-source software maintained by the WordPress community and supported by many hosting providers.",
+      "technology": {
+        "server": "PHP",
+        "database": "MySQL or MariaDB",
+        "client": "HTML, CSS, and JavaScript",
+        "hosting": "Self-hosted or managed WordPress hosting"
+      },
+      "capabilities": [
+        "Thousands of themes and plugins",
+        "Visual block editor for creating pages",
+        "Blogging and content publishing",
+        "REST API for integrations",
+        "E-commerce through WooCommerce"
+      ],
+      "limitations": [
+        "Themes and plugins require regular maintenance",
+        "Outdated or vulnerable extensions can create security risks",
+        "Performance may require caching and optimization"
+      ],
+      "example": {
+        "name": "The White House",
+        "url": "https://www.whitehouse.gov/"
+      },
+      "sources": [
+        {
+          "title": "WordPress Requirements",
+          "url": "https://wordpress.org/about/requirements/"
+        },
+        {
+          "title": "WordPress Showcase - The White House",
+          "url": "https://wordpress.org/showcase/the-white-house/"
+        }
+      ]
+    },
+    {
+      "name": "Drupal",
+      "support": "Open-source CMS supported by the Drupal community and commercial development providers.",
+      "technology": {
+        "server": "PHP",
+        "database": "MySQL, MariaDB, PostgreSQL, or SQLite",
+        "client": "HTML, CSS, and JavaScript",
+        "hosting": "Self-hosted or managed Drupal hosting"
+      },
+      "capabilities": [
+        "Advanced content types and structured data",
+        "Granular user roles and permissions",
+        "Multilingual content management",
+        "Modules and themes",
+        "APIs and headless CMS capabilities"
+      ],
+      "limitations": [
+        "Steeper learning curve for beginners",
+        "Complex sites often require developer expertise",
+        "Updates and custom modules can require additional testing"
+      ],
+      "example": {
+        "name": "Drupal.org",
+        "url": "https://www.drupal.org/"
+      },
+      "sources": [
+        {
+          "title": "Drupal System Requirements",
+          "url": "https://www.drupal.org/docs/getting-started/system-requirements"
+        },
+        {
+          "title": "Drupal Case Studies",
+          "url": "https://new.drupal.org/case-studies"
+        }
+      ]
+    },
+    {
+      "name": "Joomla",
+      "support": "Open-source CMS maintained by the Joomla community and supported by third-party hosting providers.",
+      "technology": {
+        "server": "PHP",
+        "database": "MySQL, MariaDB, or PostgreSQL",
+        "client": "HTML, CSS, and JavaScript",
+        "hosting": "Self-hosted or managed hosting"
+      },
+      "capabilities": [
+        "Templates and extensions",
+        "Built-in multilingual capabilities",
+        "User access control",
+        "Menus, articles, and content categories",
+        "Customizable website layouts"
+      ],
+      "limitations": [
+        "Some advanced customizations require technical knowledge",
+        "Extension compatibility must be checked during upgrades",
+        "Smaller extension ecosystem than WordPress"
+      ],
+      "example": {
+        "name": "Joomla.org",
+        "url": "https://www.joomla.org/"
+      },
+      "sources": [
+        {
+          "title": "Joomla Technical Requirements",
+          "url": "https://manual.joomla.org/docs/next/get-started/technical-requirements/"
+        },
+        {
+          "title": "Joomla Showcase Directory",
+          "url": "https://showcase.joomla.org/"
+        }
+      ]
+    },
+    {
+      "name": "Shopify",
+      "support": "Commercial hosted e-commerce platform developed and supported by Shopify.",
+      "technology": {
+        "server": "Shopify-managed proprietary infrastructure",
+        "database": "Shopify-managed database; underlying database technology is not exposed to merchants",
+        "client": "HTML, CSS, JavaScript, and Liquid templates",
+        "hosting": "Cloud hosting managed by Shopify"
+      },
+      "capabilities": [
+        "Online store and product management",
+        "Checkout and payment integrations",
+        "Themes and application marketplace",
+        "Inventory and order management",
+        "APIs for custom integrations"
+      ],
+      "limitations": [
+        "Recurring subscription costs",
+        "Some features require paid applications",
+        "Less direct control over backend infrastructure",
+        "Primarily designed for e-commerce rather than general publishing"
+      ],
+      "example": {
+        "name": "Allbirds",
+        "url": "https://www.allbirds.com/"
+      },
+      "sources": [
+        {
+          "title": "Shopify Store Examples",
+          "url": "https://www.shopify.com/blog/shopify-stores"
+        },
+        {
+          "title": "Shopify Developer Documentation",
+          "url": "https://shopify.dev/docs"
+        }
+      ]
+    },
+    {
+      "name": "Wix",
+      "support": "Commercial website-building and hosting platform developed and supported by Wix.",
+      "technology": {
+        "server": "Wix-managed cloud infrastructure; Velo backend uses Node.js",
+        "database": "Wix-managed CMS collections and data services",
+        "client": "HTML, CSS, JavaScript, and Wix visual editing tools",
+        "hosting": "Cloud hosting managed by Wix"
+      },
+      "capabilities": [
+        "Visual drag-and-drop website editor",
+        "Website templates",
+        "Built-in content management collections",
+        "Business tools for bookings and online stores",
+        "JavaScript customization through Velo"
+      ],
+      "limitations": [
+        "Limited access to underlying server infrastructure",
+        "Some business features require paid plans",
+        "Moving an entire site to another hosting platform can be difficult",
+        "Certain customizations depend on Wix-specific tools"
+      ],
+      "example": {
+        "name": "Izzy Wheels",
+        "url": "https://www.izzywheels.com/"
+      },
+      "sources": [
+        {
+          "title": "Wix Custom Development",
+          "url": "https://support.wix.com/en/article/developing-custom-websites"
+        },
+        {
+          "title": "Wix Website Examples",
+          "url": "https://www.wix.com/blog/wix-websites-examples"
+        }
+      ]
+    }
+  ]
+}
