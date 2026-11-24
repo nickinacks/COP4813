@@ -1,0 +1,157 @@
+
+{
+    "game": "Cyber Defender: Network Defense Simulator",
+    "version": "1.0",
+    "scenarios": [
+        {
+            "id": 1,
+            "title": "Suspicious Email",
+            "category": "Phishing",
+            "difficulty": "Easy",
+            "icon": "📧",
+            "description": "An email claiming to be from your bank asks you to verify your password through an unfamiliar website.",
+            "action": "block",
+            "explanation": "This is a phishing attempt. Banks should not ask you to provide your password through an unfamiliar email link."
+        },
+        {
+            "id": 2,
+            "title": "Authorized VPN Connection",
+            "category": "Network Security",
+            "difficulty": "Easy",
+            "icon": "🌐",
+            "description": "An authorized employee connects to the company network using the approved VPN and successfully completes authentication.",
+            "action": "allow",
+            "explanation": "An authenticated connection through an approved VPN is legitimate and helps protect network communications."
+        },
+        {
+            "id": 3,
+            "title": "Unusual Login Location",
+            "category": "Account Security",
+            "difficulty": "Medium",
+            "icon": "📍",
+            "description": "An employee account successfully logs in from a country where the employee has never previously worked.",
+            "action": "investigate",
+            "explanation": "An unfamiliar login location may indicate a compromised account, but additional verification is needed."
+        },
+        {
+            "id": 4,
+            "title": "Malicious Attachment",
+            "category": "Malware",
+            "difficulty": "Easy",
+            "icon": "🦠",
+            "description": "The company's antivirus software confirms that an incoming email attachment contains a known computer virus.",
+            "action": "block",
+            "explanation": "Confirmed malware should be blocked and quarantined to prevent infection."
+        },
+        {
+            "id": 5,
+            "title": "Verified Software Update",
+            "category": "System Security",
+            "difficulty": "Easy",
+            "icon": "💻",
+            "description": "An approved software vendor releases a verified security update through the company's authorized update system.",
+            "action": "allow",
+            "explanation": "Verified security updates help repair vulnerabilities and protect computer systems."
+        },
+        {
+            "id": 6,
+            "title": "Repeated Login Failures",
+            "category": "Account Security",
+            "difficulty": "Medium",
+            "icon": "🔐",
+            "description": "A single employee account experiences several unsuccessful login attempts within a short period.",
+            "action": "investigate",
+            "explanation": "Repeated login failures could indicate a password attack or an employee having difficulty signing in. Review the activity and apply the company's account protection policy."
+        },
+        {
+            "id": 7,
+            "title": "Fake Technical Support",
+            "category": "Social Engineering",
+            "difficulty": "Easy",
+            "icon": "☎️",
+            "description": "An unknown caller claims to work for the IT department and requests an employee's password.",
+            "action": "block",
+            "explanation": "Legitimate IT support personnel should not request an employee's password. This is a common social engineering technique."
+        },
+        {
+            "id": 8,
+            "title": "Scheduled Data Backup",
+            "category": "Data Protection",
+            "difficulty": "Easy",
+            "icon": "💾",
+            "description": "The company's approved backup server begins transferring encrypted files during its scheduled nightly backup.",
+            "action": "allow",
+            "explanation": "Authorized backups protect important information and help organizations recover from data loss."
+        },
+        {
+            "id": 9,
+            "title": "Unknown USB Device",
+            "category": "Physical Security",
+            "difficulty": "Medium",
+            "icon": "🔌",
+            "description": "An employee finds an unidentified USB drive in the parking lot and attempts to connect it to a company computer.",
+            "action": "block",
+            "explanation": "Unknown USB devices may contain malicious software. They should not be connected to production computers."
+        },
+        {
+            "id": 10,
+            "title": "Unexpected Network Traffic",
+            "category": "Network Security",
+            "difficulty": "Hard",
+            "icon": "📊",
+            "description": "A company server begins transferring significantly more data than usual, but the destination has not yet been identified.",
+            "action": "investigate",
+            "explanation": "Unexpected network traffic could indicate unauthorized data transfers or legitimate business activity. Network logs should be reviewed."
+        },
+        {
+            "id": 11,
+            "title": "Ransomware Detected",
+            "category": "Malware",
+            "difficulty": "Medium",
+            "icon": "⚠️",
+            "description": "Security software confirms that a malicious program is attempting to encrypt company files and demand payment.",
+            "action": "block",
+            "explanation": "Confirmed ransomware activity requires immediate containment, including isolating affected systems and notifying the incident response team."
+        },
+        {
+            "id": 12,
+            "title": "Approved File Transfer",
+            "category": "Data Protection",
+            "difficulty": "Easy",
+            "icon": "📁",
+            "description": "An authorized employee transfers a non-confidential document to an approved company cloud storage service.",
+            "action": "allow",
+            "explanation": "Authorized file transfers using approved services are normal business activities."
+        },
+        {
+            "id": 13,
+            "title": "Unexpected Administrator Account",
+            "category": "Access Control",
+            "difficulty": "Hard",
+            "icon": "👤",
+            "description": "A new administrator account appears on a company server, but no corresponding change request has been located.",
+            "action": "investigate",
+            "explanation": "Unexpected privileged accounts may indicate unauthorized access. Verify the account's origin and authorization before allowing its continued use."
+        },
+        {
+            "id": 14,
+            "title": "Fraudulent Website",
+            "category": "Phishing",
+            "difficulty": "Medium",
+            "icon": "🔗",
+            "description": "An employee attempts to visit a website that imitates the company's login portal and has been confirmed as fraudulent.",
+            "action": "block",
+            "explanation": "Fraudulent websites attempt to steal sensitive information. Blocking access helps protect employee credentials."
+        },
+        {
+            "id": 15,
+            "title": "Approved Security Scan",
+            "category": "Network Security",
+            "difficulty": "Medium",
+            "icon": "🛡️",
+            "description": "The internal cybersecurity team performs an authorized vulnerability scan during an approved maintenance window.",
+            "action": "allow",
+            "explanation": "Authorized vulnerability scans help organizations identify security weaknesses before attackers can exploit them."
+        }
+    ]
+}

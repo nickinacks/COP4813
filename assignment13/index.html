@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Cyber Defender is an educational cybersecurity game that teaches players how to identify and respond to digital security threats.">
+
+    <meta name="author" content="Nicholas Laskoski">
+
+    <title>Cyber Defender | Assignment 13</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Website Navigation -->
+
+    <nav class="navigation">
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About Me</a>
+        <a href="../assignments.html">My Assignments</a>
+    </nav>
+
+    <!-- Game Header -->
+
+    <header class="game-header">
+
+        <div class="header-icon" aria-hidden="true">
+            🛡️
+        </div>
+
+        <p class="assignment-label">
+            COP4813 | ASSIGNMENT 13
+        </p>
+
+        <h1>CYBER DEFENDER</h1>
+
+        <p class="subtitle">
+            Network Defense Simulator
+        </p>
+
+        <div class="system-status">
+            <span class="status-light"></span>
+            SECURITY OPERATIONS CENTER ONLINE
+        </div>
+
+    </header>
+
+    <main class="game-container">
+
+        <!-- Introduction and Instructions -->
+
+        <section id="start-screen" class="panel">
+
+            <h2>Mission Briefing</h2>
+
+            <p>
+                Welcome, Cyber Defender! You have been assigned
+                to protect a company's computer network from
+                cybersecurity threats.
+            </p>
+
+            <p>
+                Your mission is to review incoming security
+                events and determine the appropriate response.
+                Not every unusual activity is dangerous,
+                so choose carefully!
+            </p>
+
+            <h3>How to Play</h3>
+
+            <div class="instruction-grid">
+
+                <div class="instruction-card allow-card">
+                    <span class="instruction-icon">✓</span>
+
+                    <h3>ALLOW</h3>
+
+                    <p>
+                        Permit legitimate and authorized
+                        activities to continue.
+                    </p>
+                </div>
+
+                <div class="instruction-card block-card">
+                    <span class="instruction-icon">✕</span>
+
+                    <h3>BLOCK</h3>
+
+                    <p>
+                        Prevent confirmed malicious or
+                        unauthorized activities.
+                    </p>
+                </div>
+
+                <div class="instruction-card investigate-card">
+                    <span class="instruction-icon">🔍</span>
+
+                    <h3>INVESTIGATE</h3>
+
+                    <p>
+                        Review suspicious activities that
+                        require additional information.
+                    </p>
+                </div>
+
+            </div>
+
+            <h3>Game Rules</h3>
+
+            <ul class="rules-list">
+
+                <li>
+                    Each mission contains 10 randomly
+                    selected security scenarios.
+                </li>
+
+                <li>
+                    You begin with 100% network health.
+                </li>
+
+                <li>
+                    Every correct decision earns 100 points.
+                </li>
+
+                <li>
+                    Every incorrect decision reduces network
+                    health by 20 percentage points.
+                </li>
+
+                <li>
+                    Your mission ends after 10 rounds or
+                    when network health reaches 0%.
+                </li>
+
+                <li>
+                    Review the educational feedback after
+                    each decision to improve your knowledge.
+                </li>
+
+                <li>
+                    The maximum possible score is 1,000 points.
+                </li>
+
+            </ul>
+
+            <button id="start-button"
+                    class="primary-button"
+                    type="button"
+                    disabled>
+                START MISSION
+            </button>
+
+            <p id="loading-status"
+               class="loading-status"
+               role="status">
+                Loading security scenario database...
+            </p>
+
+        </section>
+
+        <!-- Main Gameplay Screen -->
+
+        <section id="game-screen" hidden>
+
+            <!-- Scoreboard -->
+
+            <div class="scoreboard">
+
+                <div class="stat-card">
+                    <span class="stat-label">SCORE</span>
+                    <strong id="score">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">
+                        NETWORK HEALTH
+                    </span>
+
+                    <strong id="health">100%</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">ROUND</span>
+                    <strong id="round">1 / 10</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">ACCURACY</span>
+                    <strong id="accuracy">0%</strong>
+                </div>
+
+            </div>
+
+            <!-- Network Health Bar -->
+
+            <div class="health-container">
+
+                <div class="health-heading">
+                    <span>Network Integrity</span>
+                    <span id="health-status">SECURE</span>
+                </div>
+
+                <div class="health-track"
+                     id="health-progress"
+                     role="progressbar"
+                     aria-label="Network health"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="100">
+
+                    <div id="health-bar"
+                         class="health-bar">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Network Visualization -->
+
+            <div class="network-display panel">
+
+                <h2>Live Network Monitor</h2>
+
+                <div class="network-diagram">
+
+                    <div class="network-node">
+
+                        <span id="incoming-icon"
+                              class="node-icon"
+                              aria-hidden="true">
+                            📡
+                        </span>
+
+                        <span>Incoming Event</span>
+
+                    </div>
+
+                    <div class="connection"
+                         aria-hidden="true">
+
+                        <span class="data-packet"></span>
+
+                    </div>
+
+                    <div class="network-node firewall-node">
+
+                        <span id="firewall-icon"
+                              class="node-icon"
+                              aria-hidden="true">
+                            🛡️
+                        </span>
+
+                        <span>Firewall</span>
+
+                    </div>
+
+                    <div class="connection"
+                         aria-hidden="true">
+
+                        <span class="data-packet"></span>
+
+                    </div>
+
+                    <div class="network-node">
+
+                        <span class="node-icon"
+                              aria-hidden="true">
+                            🖥️
+                        </span>
+
+                        <span>Company Server</span>
+
+                    </div>
+
+                </div>
+
+                <p id="network-message"
+                   class="network-message"
+                   aria-live="polite">
+                    Monitoring incoming network activity...
+                </p>
+
+            </div>
+
+            <!-- Security Scenario -->
+
+            <div class="scenario-panel panel">
+
+                <div class="scenario-header">
+
+                    <span class="event-label">
+                        INCOMING SECURITY EVENT
+                    </span>
+
+                    <span id="scenario-difficulty"
+                          class="difficulty-badge">
+                        EASY
+                    </span>
+
+                </div>
+
+                <div class="scenario-title">
+
+                    <span id="scenario-icon"
+                          aria-hidden="true">
+                        📧
+                    </span>
+
+                    <h2 id="scenario-title">
+                        Security Event
+                    </h2>
+
+                </div>
+
+                <p id="scenario-category"
+                   class="scenario-category">
+                    Category
+                </p>
+
+                <p id="scenario-description"
+                   class="scenario-description">
+                    Loading security scenario...
+                </p>
+
+                <h3>What action should you take?</h3>
+
+                <!-- Player Decision Buttons -->
+
+                <div class="action-buttons">
+
+                    <button id="allow-button"
+                            class="action-button allow-button"
+                            data-action="allow"
+                            type="button">
+
+                        <span aria-hidden="true">✓</span>
+                        ALLOW
+
+                    </button>
+
+                    <button id="block-button"
+                            class="action-button block-button"
+                            data-action="block"
+                            type="button">
+
+                        <span aria-hidden="true">✕</span>
+                        BLOCK
+
+                    </button>
+
+                    <button id="investigate-button"
+                            class="action-button investigate-button"
+                            data-action="investigate"
+                            type="button">
+
+                        <span aria-hidden="true">🔍</span>
+                        INVESTIGATE
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Educational Feedback -->
+
+            <div id="feedback-panel"
+                 class="feedback-panel panel"
+                 aria-live="polite"
+                 hidden>
+
+                <h2 id="feedback-title">
+                    Decision Results
+                </h2>
+
+                <p id="feedback-result"></p>
+
+                <p id="feedback-explanation"></p>
+
+                <button id="next-button"
+                        class="primary-button"
+                        type="button">
+                    NEXT SECURITY EVENT
+                </button>
+
+            </div>
+
+            <!-- Mission Activity Log -->
+
+            <div class="activity-panel panel">
+
+                <h2>Mission Activity Log</h2>
+
+                <ul id="activity-log"
+                    class="activity-log">
+
+                    <li>
+                        System initialized. Awaiting activity.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <button id="restart-button"
+                    class="secondary-button"
+                    type="button">
+                RESTART MISSION
+            </button>
+
+        </section>
+
+        <!-- Final Results Screen -->
+
+        <section id="results-screen"
+                 class="panel results-panel"
+                 hidden>
+
+            <div id="result-icon"
+                 class="result-icon"
+                 aria-hidden="true">
+                🏆
+            </div>
+
+            <h2 id="result-title">
+                Mission Complete
+            </h2>
+
+            <p id="result-message"></p>
+
+            <div class="results-grid">
+
+                <div class="result-card">
+                    <span>FINAL SCORE</span>
+                    <strong id="final-score">0</strong>
+                </div>
+
+                <div class="result-card">
+                    <span>ACCURACY</span>
+                    <strong id="final-accuracy">0%</strong>
+                </div>
+
+                <div class="result-card">
+                    <span>CORRECT DECISIONS</span>
+                    <strong id="final-correct">0</strong>
+                </div>
+
+                <div class="result-card">
+                    <span>INCORRECT DECISIONS</span>
+                    <strong id="final-incorrect">0</strong>
+                </div>
+
+                <div class="result-card">
+                    <span>NETWORK HEALTH</span>
+                    <strong id="final-health">0%</strong>
+                </div>
+
+                <div class="result-card">
+                    <span>HIGH SCORE</span>
+                    <strong id="high-score">0</strong>
+                </div>
+
+            </div>
+
+            <div class="rank-container">
+
+                <p>YOUR CYBERSECURITY RANK</p>
+
+                <h3 id="performance-rank">
+                    Security Trainee
+                </h3>
+
+            </div>
+
+            <h3>Mission Review</h3>
+
+            <p>
+                Review your decisions below to learn
+                from your cybersecurity experience.
+            </p>
+
+            <div id="mission-review"
+                 class="mission-review">
+            </div>
+
+            <button id="play-again-button"
+                    class="primary-button"
+                    type="button">
+                PLAY AGAIN
+            </button>
+
+            <button id="instructions-button"
+                    class="secondary-button"
+                    type="button">
+                RETURN TO INSTRUCTIONS
+            </button>
+
+        </section>
+
+        <!-- Assignment Information -->
+
+        <section class="panel project-information">
+
+            <h2>About This Game</h2>
+
+            <p>
+                Cyber Defender is an original educational
+                game designed to introduce players to
+                fundamental cybersecurity concepts through
+                interactive decision-making.
+            </p>
+
+            <p>
+                Players learn to recognize phishing attempts,
+                malware, suspicious network activity,
+                social engineering, and legitimate
+                computer operations.
+            </p>
+
+            <h3>Learning Objectives</h3>
+
+            <ul>
+                <li>Identify common cybersecurity threats.</li>
+                <li>Recognize legitimate network activity.</li>
+                <li>Practice cybersecurity decision-making.</li>
+                <li>Understand the importance of investigating suspicious events.</li>
+                <li>Learn from mistakes through educational feedback.</li>
+            </ul>
+
+            <h3>Development Tools</h3>
+
+            <ul>
+                <li>HTML5 for the game structure.</li>
+                <li>CSS3 for styling and animations.</li>
+                <li>JavaScript for gameplay and scoring.</li>
+                <li>JSON for the security scenario database.</li>
+                <li>Local Storage for saving high scores.</li>
+                <li>GitHub Pages for website hosting.</li>
+            </ul>
+
+            <p class="prototype-label">
+                VERSION 1.0 | GAME PROTOTYPE
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            Cyber Defender: Network Defense Simulator
+        </p>
+
+        <p>
+            Designed and developed by Nicholas Laskoski
+        </p>
+
+        <p>
+            COP4813 Web Programming | Assignment 13
+        </p>
+
+    </footer>
+
+</body>
+</html>
