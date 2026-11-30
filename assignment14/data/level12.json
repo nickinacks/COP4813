@@ -1,0 +1,637 @@
+
+{
+    "level": 2,
+    "name": "Security Operations Analyst",
+    "description": "Analyze realistic security alerts and select the appropriate incident response.",
+    "scenarios": [
+        {
+            "id": 201,
+            "title": "Malicious Website Detected",
+            "category": "Web Security",
+            "difficulty": "Medium",
+            "icon": "🌐",
+            "source": "Secure Web Gateway",
+            "severity": "High",
+            "alertId": "WEB-1042",
+            "timestamp": "09:14:32",
+            "description": "A connection to a known credential phishing website has been detected.",
+            "details": {
+                "Employee": "jsmith",
+                "Workstation": "FINANCE-PC-07",
+                "Source IP": "192.168.1.47",
+                "Destination": "account-verify.example",
+                "Threat Category": "Credential Phishing",
+                "Threat Confidence": "High",
+                "Policy": "Monitor Only",
+                "Connection Status": "Allowed"
+            },
+            "evidence": [
+                "Threat intelligence identifies the destination as a phishing website.",
+                "The employee established a connection to the website.",
+                "Credential submission has not been confirmed."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Allow the connection and close the alert"
+                },
+                {
+                    "id": "block",
+                    "label": "Block the domain and investigate employee exposure"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Wait for another employee to access the website"
+                }
+            ],
+            "action": "block",
+            "explanation": "The destination is a confirmed phishing website. Blocking the domain prevents further access, while investigating the employee's activity helps determine whether credentials were exposed."
+        },
+        {
+            "id": 202,
+            "title": "Suspicious Authentication Activity",
+            "category": "Identity Security",
+            "difficulty": "Medium",
+            "icon": "🔐",
+            "source": "Identity Monitoring System",
+            "severity": "High",
+            "alertId": "AUTH-2081",
+            "timestamp": "10:22:18",
+            "description": "Multiple failed authentication attempts have been detected against an employee account.",
+            "details": {
+                "Account": "mjohnson",
+                "Source IP": "203.0.113.42",
+                "Failed Attempts": "48",
+                "Time Window": "60 seconds",
+                "Successful Attempts": "0",
+                "MFA Status": "Enabled",
+                "Account Status": "Active"
+            },
+            "evidence": [
+                "The failed login rate exceeds normal user activity.",
+                "The source address is not associated with the employee.",
+                "No successful authentication has occurred."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Disable MFA to assist the employee"
+                },
+                {
+                    "id": "block",
+                    "label": "Restrict the suspicious source and review authentication logs"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Clear the authentication logs and close the alert"
+                }
+            ],
+            "action": "block",
+            "explanation": "The authentication pattern indicates a possible brute-force attack. Restricting the suspicious source and reviewing account activity helps prevent unauthorized access."
+        },
+        {
+            "id": 203,
+            "title": "Potential Phishing Email",
+            "category": "Email Security",
+            "difficulty": "Medium",
+            "icon": "📧",
+            "source": "Email Security Gateway",
+            "severity": "High",
+            "alertId": "MAIL-3017",
+            "timestamp": "08:45:12",
+            "description": "An email impersonating the company's payroll department has been delivered.",
+            "details": {
+                "From": "payroll@employee-verification.example",
+                "To": "employee@company.example",
+                "Subject": "URGENT: Verify Your Direct Deposit",
+                "SPF": "Fail",
+                "DKIM": "Fail",
+                "DMARC": "Fail",
+                "Delivery Status": "Delivered"
+            },
+            "evidence": [
+                "The sender domain does not match the company domain.",
+                "The email requests immediate verification of banking credentials.",
+                "The embedded link leads to an unfamiliar website."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Forward the message to all employees"
+                },
+                {
+                    "id": "block",
+                    "label": "Quarantine the email and search for additional recipients"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Reply to the sender with employee information"
+                }
+            ],
+            "action": "block",
+            "explanation": "The suspicious sender, failed authentication checks, and request for sensitive information indicate phishing. Quarantining the message and identifying other recipients reduces employee exposure."
+        },
+        {
+            "id": 204,
+            "title": "Ransomware Behavior Detected",
+            "category": "Endpoint Security",
+            "difficulty": "Hard",
+            "icon": "🦠",
+            "source": "Endpoint Detection and Response",
+            "severity": "Critical",
+            "alertId": "EDR-4012",
+            "timestamp": "11:03:44",
+            "description": "An endpoint is exhibiting rapid unauthorized file encryption.",
+            "details": {
+                "Hostname": "HR-PC-04",
+                "User": "awilliams",
+                "Process": "unknown_update.exe",
+                "Files Modified": "347",
+                "Time Window": "30 seconds",
+                "Detection": "Ransomware Behavior",
+                "Endpoint Status": "Connected"
+            },
+            "evidence": [
+                "Numerous documents have been encrypted.",
+                "The process is unsigned and unrecognized.",
+                "A ransom note has appeared in multiple folders."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Allow the process to finish"
+                },
+                {
+                    "id": "block",
+                    "label": "Isolate the endpoint and initiate ransomware containment"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Wait until the next scheduled antivirus scan"
+                }
+            ],
+            "action": "block",
+            "explanation": "The endpoint shows strong evidence of ransomware. Immediate isolation and containment help prevent further encryption and lateral movement while preserving evidence for incident response."
+        },
+        {
+            "id": 205,
+            "title": "Approved Software Deployment",
+            "category": "Change Management",
+            "difficulty": "Medium",
+            "icon": "💻",
+            "source": "Endpoint Management Console",
+            "severity": "Informational",
+            "alertId": "PATCH-5023",
+            "timestamp": "02:00:00",
+            "description": "A scheduled software update has started across company workstations.",
+            "details": {
+                "Deployment": "Monthly Security Updates",
+                "Change Ticket": "CHG-2026-118",
+                "Approval Status": "Approved",
+                "Publisher Signature": "Valid",
+                "Target Devices": "125",
+                "Maintenance Window": "02:00-04:00"
+            },
+            "evidence": [
+                "The deployment matches an approved change ticket.",
+                "The software package has a verified digital signature.",
+                "The deployment is within the maintenance window."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Permit the approved deployment and monitor its progress"
+                },
+                {
+                    "id": "block",
+                    "label": "Block all software updates"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Disable endpoint management services"
+                }
+            ],
+            "action": "allow",
+            "explanation": "The deployment is authorized, verified, and scheduled. Allowing the security updates supports system reliability and vulnerability management."
+        },
+        {
+            "id": 206,
+            "title": "Unusual Outbound Data Transfer",
+            "category": "Data Loss Prevention",
+            "difficulty": "Hard",
+            "icon": "📤",
+            "source": "Data Loss Prevention Console",
+            "severity": "High",
+            "alertId": "DLP-6028",
+            "timestamp": "14:18:09",
+            "description": "A large outbound file transfer has exceeded the employee's normal activity baseline.",
+            "details": {
+                "Employee": "rthomas",
+                "Department": "Accounting",
+                "Source": "ACCT-PC-12",
+                "Destination": "cloud-storage.example",
+                "Transfer Size": "8.4 GB",
+                "Normal Daily Transfer": "120 MB",
+                "Data Classification": "Unknown",
+                "Transfer Status": "Paused"
+            },
+            "evidence": [
+                "The transfer is significantly larger than normal.",
+                "The destination has not been verified.",
+                "The transfer is already paused by the DLP system."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Release the transfer without reviewing it"
+                },
+                {
+                    "id": "block",
+                    "label": "Permanently disable the entire accounting network"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Review the files, destination, and business authorization"
+                }
+            ],
+            "action": "investigate",
+            "explanation": "The unusual transfer could indicate data exfiltration or legitimate business activity. Since the transfer is paused, the analyst should verify its contents and authorization before deciding whether to release or block it."
+        },
+        {
+            "id": 207,
+            "title": "Unauthorized USB Storage",
+            "category": "Device Security",
+            "difficulty": "Medium",
+            "icon": "🔌",
+            "source": "Endpoint Device Control",
+            "severity": "High",
+            "alertId": "USB-7014",
+            "timestamp": "12:32:41",
+            "description": "An unapproved removable storage device has been connected to a restricted workstation.",
+            "details": {
+                "Hostname": "FINANCE-PC-03",
+                "User": "bwilson",
+                "Device Type": "USB Mass Storage",
+                "Device Authorization": "Not Approved",
+                "Policy": "Approved Devices Only",
+                "File Access": "Attempted"
+            },
+            "evidence": [
+                "The device is not on the approved hardware list.",
+                "The workstation handles sensitive financial information.",
+                "The device violates the organization's removable media policy."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Grant unrestricted access to the USB device"
+                },
+                {
+                    "id": "block",
+                    "label": "Block the device and document the policy violation"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Disable the removable media security policy"
+                }
+            ],
+            "action": "block",
+            "explanation": "Unauthorized removable storage creates malware and data loss risks. Blocking the device enforces the existing security policy and prevents unauthorized file access."
+        },
+        {
+            "id": 208,
+            "title": "Approved Vulnerability Scan",
+            "category": "Network Monitoring",
+            "difficulty": "Medium",
+            "icon": "🔍",
+            "source": "Intrusion Detection System",
+            "severity": "Medium",
+            "alertId": "IDS-8021",
+            "timestamp": "03:15:22",
+            "description": "Network monitoring has detected scanning activity across multiple internal hosts.",
+            "details": {
+                "Source IP": "192.168.10.25",
+                "Source Host": "SECURITY-SCANNER-01",
+                "Detection": "Port Scan",
+                "Target Hosts": "64",
+                "Change Ticket": "CHG-2026-122",
+                "Authorization": "Verified",
+                "Scan Window": "03:00-05:00"
+            },
+            "evidence": [
+                "The source belongs to the approved vulnerability scanner.",
+                "The activity matches an authorized security assessment.",
+                "The scan is within its scheduled time window."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Permit the authorized scan and continue monitoring"
+                },
+                {
+                    "id": "block",
+                    "label": "Disconnect the approved security scanner"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Disable intrusion detection for the entire network"
+                }
+            ],
+            "action": "allow",
+            "explanation": "Authorized vulnerability scans may trigger intrusion detection alerts. Verified scanning activity should be permitted while normal security monitoring remains active."
+        },
+        {
+            "id": 209,
+            "title": "Unexpected Administrator Account",
+            "category": "Access Management",
+            "difficulty": "Hard",
+            "icon": "👤",
+            "source": "Directory Services Audit",
+            "severity": "High",
+            "alertId": "IAM-9015",
+            "timestamp": "16:42:07",
+            "description": "A newly created account has been added to a privileged administrator group.",
+            "details": {
+                "Event ID": "4728",
+                "Account Added": "svc-maintenance02",
+                "Target Group": "Domain Admins",
+                "Created By": "itadmin03",
+                "Change Ticket": "Not Found",
+                "Account Status": "Active",
+                "Account Usage": "Not Yet Observed"
+            },
+            "evidence": [
+                "The account has elevated administrative privileges.",
+                "No matching change ticket has been identified.",
+                "The account may be associated with unauthorized privilege escalation."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Approve the account without verification"
+                },
+                {
+                    "id": "block",
+                    "label": "Delete every administrator account"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Verify authorization and restrict the new account pending review"
+                }
+            ],
+            "action": "investigate",
+            "explanation": "Unexpected privileged accounts require immediate investigation. Restricting the account while verifying authorization reduces risk without unnecessarily disrupting legitimate administrative access."
+        },
+        {
+            "id": 210,
+            "title": "Suspicious Remote Connection",
+            "category": "Firewall Security",
+            "difficulty": "Medium",
+            "icon": "🛡️",
+            "source": "Perimeter Firewall",
+            "severity": "High",
+            "alertId": "FW-1024",
+            "timestamp": "22:14:58",
+            "description": "An unauthorized external system is repeatedly attempting to access a remote desktop service.",
+            "details": {
+                "Source IP": "198.51.100.76",
+                "Destination IP": "192.168.20.15",
+                "Destination Port": "3389",
+                "Protocol": "TCP",
+                "Connection Attempts": "126",
+                "Firewall Action": "Denied",
+                "Source Authorization": "None"
+            },
+            "evidence": [
+                "The destination port is associated with Remote Desktop Protocol.",
+                "The source is not an authorized remote access address.",
+                "The firewall is already denying the connections."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Create a firewall rule permitting the external connection"
+                },
+                {
+                    "id": "block",
+                    "label": "Maintain the deny rule and review related connection attempts"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Disable the firewall to test connectivity"
+                }
+            ],
+            "action": "block",
+            "explanation": "The firewall is correctly preventing unauthorized remote access. Maintaining the deny rule and reviewing related activity helps protect the internal system."
+        },
+        {
+            "id": 211,
+            "title": "Scheduled Database Backup",
+            "category": "System Operations",
+            "difficulty": "Medium",
+            "icon": "💾",
+            "source": "Server Monitoring System",
+            "severity": "Informational",
+            "alertId": "BACKUP-1120",
+            "timestamp": "01:00:00",
+            "description": "A database server has initiated a large internal data transfer.",
+            "details": {
+                "Source": "DATABASE-SRV-01",
+                "Destination": "BACKUP-SRV-02",
+                "Transfer Size": "42 GB",
+                "Service Account": "svc-backup",
+                "Schedule": "Daily at 01:00",
+                "Authorization": "Verified",
+                "Encryption": "Enabled"
+            },
+            "evidence": [
+                "The destination is an approved internal backup server.",
+                "The service account is authorized.",
+                "The transfer matches the scheduled backup window."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Allow the scheduled backup and monitor completion"
+                },
+                {
+                    "id": "block",
+                    "label": "Terminate the backup immediately"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Delete the existing backup files"
+                }
+            ],
+            "action": "allow",
+            "explanation": "The transfer matches an authorized backup operation. Allowing scheduled backups supports disaster recovery and business continuity."
+        },
+        {
+            "id": 212,
+            "title": "Impossible Travel Alert",
+            "category": "Identity Security",
+            "difficulty": "Hard",
+            "icon": "🌍",
+            "source": "Cloud Identity Protection",
+            "severity": "High",
+            "alertId": "CLOUD-1228",
+            "timestamp": "13:25:19",
+            "description": "Two successful logins from geographically distant locations have occurred within a short period.",
+            "details": {
+                "Account": "kanderson",
+                "First Location": "Orlando, Florida",
+                "Second Location": "London, United Kingdom",
+                "Time Difference": "12 minutes",
+                "MFA Status": "Successful",
+                "VPN Usage": "Unknown",
+                "Session Status": "Active"
+            },
+            "evidence": [
+                "Physical travel between the locations is not possible within the observed time.",
+                "VPN usage could explain the location difference.",
+                "Unauthorized account access has not been ruled out."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Dismiss the alert because MFA succeeded"
+                },
+                {
+                    "id": "block",
+                    "label": "Disable all employee accounts"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Verify the user and VPN activity while restricting the suspicious session"
+                }
+            ],
+            "action": "investigate",
+            "explanation": "Impossible travel alerts can indicate compromised credentials or legitimate VPN activity. The analyst should verify the user, examine session details, and restrict suspicious access until the activity is understood."
+        },
+        {
+            "id": 213,
+            "title": "Suspicious DNS Activity",
+            "category": "DNS Security",
+            "difficulty": "Hard",
+            "icon": "📡",
+            "source": "DNS Security Monitor",
+            "severity": "High",
+            "alertId": "DNS-1321",
+            "timestamp": "15:11:36",
+            "description": "A workstation is repeatedly querying a domain associated with malware command-and-control activity.",
+            "details": {
+                "Hostname": "SALES-PC-08",
+                "Source IP": "192.168.30.28",
+                "Domain": "remote-sync-service.example",
+                "Queries": "240",
+                "Time Window": "5 minutes",
+                "Threat Intelligence": "Confirmed Malicious",
+                "DNS Policy": "Monitor Only"
+            },
+            "evidence": [
+                "The queried domain is associated with malware infrastructure.",
+                "Queries occur at regular intervals.",
+                "The activity may indicate an infected endpoint."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Allow the DNS requests to continue"
+                },
+                {
+                    "id": "block",
+                    "label": "Block the malicious domain and isolate the affected endpoint"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Clear the DNS logs without taking action"
+                }
+            ],
+            "action": "block",
+            "explanation": "Repeated connections to confirmed malicious infrastructure may indicate malware communication. Blocking the domain and isolating the affected endpoint helps contain the potential infection."
+        },
+        {
+            "id": 214,
+            "title": "Unrecognized Application Installation",
+            "category": "Application Security",
+            "difficulty": "Medium",
+            "icon": "📦",
+            "source": "Software Inventory Monitor",
+            "severity": "Medium",
+            "alertId": "APP-1426",
+            "timestamp": "10:38:52",
+            "description": "A previously unrecognized application has been detected on an engineering workstation.",
+            "details": {
+                "Hostname": "ENG-PC-09",
+                "Application": "DiagramUtility",
+                "Publisher Signature": "Valid",
+                "Malware Scan": "No Detection",
+                "Software Approval": "Unknown",
+                "Execution Status": "Not Running"
+            },
+            "evidence": [
+                "The application has a valid digital signature.",
+                "No malware has been detected.",
+                "The application is not listed in the approved software inventory."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Approve the application without reviewing it"
+                },
+                {
+                    "id": "block",
+                    "label": "Erase the entire workstation"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Verify the software's purpose, publisher, and authorization"
+                }
+            ],
+            "action": "investigate",
+            "explanation": "Unrecognized software is not necessarily malicious. The analyst should verify its legitimacy and business authorization before allowing execution or removing the application."
+        },
+        {
+            "id": 215,
+            "title": "Authorized Remote Employee Access",
+            "category": "VPN Security",
+            "difficulty": "Medium",
+            "icon": "🔒",
+            "source": "Corporate VPN Gateway",
+            "severity": "Informational",
+            "alertId": "VPN-1524",
+            "timestamp": "07:58:13",
+            "description": "A remote employee has successfully established a connection to the corporate VPN.",
+            "details": {
+                "Employee": "dgarcia",
+                "Device": "CORP-LAPTOP-042",
+                "Authentication": "Successful",
+                "MFA": "Verified",
+                "Device Compliance": "Passed",
+                "Location": "Approved Region",
+                "VPN Policy": "Authorized"
+            },
+            "evidence": [
+                "The employee successfully completed MFA.",
+                "The device meets corporate security requirements.",
+                "The connection complies with remote access policies."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Permit the authorized VPN session"
+                },
+                {
+                    "id": "block",
+                    "label": "Disconnect the employee without cause"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Disable MFA for future connections"
+                }
+            ],
+            "action": "allow",
+            "explanation": "The employee and device meet the organization's remote access requirements. The authorized VPN connection should be permitted and monitored normally."
+        }
+    ]
+}

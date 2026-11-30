@@ -1,0 +1,653 @@
+
+{
+    "level": 3,
+    "name": "Incident Response Specialist",
+    "description": "Investigate complex cybersecurity incidents by correlating evidence from multiple security systems.",
+    "scenarios": [
+        {
+            "id": 301,
+            "title": "Potential Account Compromise",
+            "category": "Identity and Incident Response",
+            "difficulty": "Hard",
+            "icon": "🔐",
+            "source": "SIEM Correlation Engine",
+            "severity": "Critical",
+            "alertId": "SOC-3001",
+            "timestamp": "09:42:18",
+            "description": "Multiple security events involving the same employee account have been correlated.",
+            "details": {
+                "Account": "jsmith",
+                "Department": "Finance",
+                "Source IP": "203.0.113.45",
+                "Active Sessions": "2",
+                "Risk Score": "96/100",
+                "Incident Status": "Open"
+            },
+            "evidence": [
+                "[09:12:04] EMAIL: Phishing message delivered to jsmith.",
+                "[09:18:22] WEB: Connection to credential phishing domain detected.",
+                "[09:25:10] IAM: Successful authentication from an unfamiliar device.",
+                "[09:31:48] CLOUD: New mailbox forwarding rule created.",
+                "[09:42:18] SIEM: Correlated account compromise alert generated."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Monitor the account until the employee reports a problem"
+                },
+                {
+                    "id": "block",
+                    "label": "Revoke active sessions, restrict the account, preserve evidence, and initiate credential recovery"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Remove the forwarding rule but leave existing sessions active"
+                }
+            ],
+            "action": "block",
+            "explanation": "The phishing exposure, unfamiliar authentication, and unauthorized forwarding rule strongly indicate account compromise. Revoking sessions and restricting the account contain the incident while preserving evidence for investigation."
+        },
+        {
+            "id": 302,
+            "title": "Possible Lateral Movement",
+            "category": "Network Intrusion",
+            "difficulty": "Hard",
+            "icon": "🖥️",
+            "source": "Network Detection and Response",
+            "severity": "Critical",
+            "alertId": "SOC-3002",
+            "timestamp": "13:28:45",
+            "description": "A workstation is generating unusual authentication and network activity across several internal systems.",
+            "details": {
+                "Source Host": "HR-PC-04",
+                "Source IP": "192.168.20.44",
+                "Destination Hosts": "18",
+                "Account": "svc-admin",
+                "Change Ticket": "None",
+                "Endpoint Status": "Connected"
+            },
+            "evidence": [
+                "[13:10:12] EDR: Suspicious process detected on HR-PC-04.",
+                "[13:14:36] IAM: Multiple remote authentication attempts observed.",
+                "[13:19:42] FIREWALL: Unusual internal SMB connections detected.",
+                "[13:24:17] SERVER: Unexpected administrative access recorded.",
+                "[13:28:45] SIEM: Potential lateral movement identified."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Treat the activity as routine administrative maintenance"
+                },
+                {
+                    "id": "block",
+                    "label": "Isolate the source workstation, restrict affected credentials, and investigate contacted systems"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Review only the destination server while leaving the suspicious workstation connected"
+                }
+            ],
+            "action": "block",
+            "explanation": "The combination of suspicious endpoint behavior, remote authentication, and unexpected administrative access suggests lateral movement. Containment should focus on the source workstation, affected credentials, and potentially compromised systems."
+        },
+        {
+            "id": 303,
+            "title": "Possible Insider Data Theft",
+            "category": "Data Protection",
+            "difficulty": "Hard",
+            "icon": "📁",
+            "source": "Data Loss Prevention and SIEM",
+            "severity": "High",
+            "alertId": "SOC-3003",
+            "timestamp": "17:48:21",
+            "description": "Several monitoring systems have reported unusual file access and transfer activity.",
+            "details": {
+                "Employee": "rthomas",
+                "Department": "Accounting",
+                "Files Accessed": "1284",
+                "Archive Size": "6.8 GB",
+                "Destination": "External Cloud Storage",
+                "Transfer Status": "Blocked"
+            },
+            "evidence": [
+                "[17:02:14] FILE SERVER: Unusually large document access volume.",
+                "[17:18:37] EDR: Large compressed archive created.",
+                "[17:32:10] DLP: External upload attempted and blocked.",
+                "[17:41:55] IAM: Employee permissions remain valid.",
+                "[17:48:21] SIEM: Potential insider threat alert generated."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Release the blocked transfer because the employee has valid permissions"
+                },
+                {
+                    "id": "block",
+                    "label": "Immediately delete the employee's files and account"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Maintain the transfer block, preserve evidence, and verify authorization with appropriate personnel"
+                }
+            ],
+            "action": "investigate",
+            "explanation": "Valid permissions do not establish authorization for external data transfers. The analyst should preserve evidence, maintain containment, and coordinate an investigation without prematurely assuming malicious intent."
+        },
+        {
+            "id": 304,
+            "title": "Ransomware Outbreak",
+            "category": "Malware Incident Response",
+            "difficulty": "Hard",
+            "icon": "🦠",
+            "source": "Enterprise Endpoint Security",
+            "severity": "Critical",
+            "alertId": "SOC-3004",
+            "timestamp": "11:36:52",
+            "description": "Multiple endpoints are reporting unauthorized encryption and suspicious file modifications.",
+            "details": {
+                "Affected Workstations": "7",
+                "Affected Servers": "2",
+                "Encrypted Files": "18420",
+                "Backup Status": "Available",
+                "Threat Status": "Active",
+                "Incident Priority": "P1"
+            },
+            "evidence": [
+                "[11:05:14] EMAIL: Suspicious attachment opened.",
+                "[11:12:38] EDR: Unauthorized encryption detected.",
+                "[11:19:45] FILE SERVER: Rapid file modifications reported.",
+                "[11:28:11] BACKUP: Unusual deletion request denied.",
+                "[11:36:52] SIEM: Enterprise ransomware incident declared."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Keep affected systems connected until business hours end"
+                },
+                {
+                    "id": "block",
+                    "label": "Isolate affected systems, protect backups, preserve evidence, and activate the incident response plan"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Restore files immediately without containing the active threat"
+                }
+            ],
+            "action": "block",
+            "explanation": "An active ransomware outbreak requires immediate containment. Protecting backups and isolating affected systems reduces further damage. Recovery should occur after the threat has been contained and eradicated."
+        },
+        {
+            "id": 305,
+            "title": "Authorized Penetration Test",
+            "category": "Security Assessment",
+            "difficulty": "Hard",
+            "icon": "🔍",
+            "source": "Intrusion Detection and Change Management",
+            "severity": "High",
+            "alertId": "SOC-3005",
+            "timestamp": "03:24:19",
+            "description": "Several intrusion alerts have been generated during an internal security assessment.",
+            "details": {
+                "Source Host": "PENTEST-VM-01",
+                "Source IP": "192.168.50.20",
+                "Change Ticket": "CHG-2026-201",
+                "Assessment Window": "02:00-06:00",
+                "Authorization": "Verified",
+                "Scope Compliance": "Confirmed"
+            },
+            "evidence": [
+                "[02:00:00] CHANGE MANAGEMENT: Approved penetration test started.",
+                "[02:45:12] IDS: Multiple scanning alerts generated.",
+                "[03:02:18] FIREWALL: Connections match approved assessment scope.",
+                "[03:15:41] SOC: Testing team identity verified.",
+                "[03:24:19] SIEM: Activity correlated with authorized assessment."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Permit the authorized assessment and continue monitoring its approved scope"
+                },
+                {
+                    "id": "block",
+                    "label": "Terminate the approved assessment because intrusion alerts were generated"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Disable all security monitoring until the assessment ends"
+                }
+            ],
+            "action": "allow",
+            "explanation": "The activity matches an authorized security assessment and remains within its approved scope. Monitoring should continue because legitimate testing does not eliminate the possibility of unrelated security incidents."
+        },
+        {
+            "id": 306,
+            "title": "Suspicious Cloud Administrator Activity",
+            "category": "Cloud Security",
+            "difficulty": "Hard",
+            "icon": "☁️",
+            "source": "Cloud Security Monitoring",
+            "severity": "Critical",
+            "alertId": "SOC-3006",
+            "timestamp": "02:18:37",
+            "description": "Unexpected changes have been made to cloud security configurations.",
+            "details": {
+                "Account": "cloud-admin02",
+                "Authentication": "Successful",
+                "Device": "Unrecognized",
+                "Security Policies Modified": "4",
+                "Logging Status": "Partially Disabled",
+                "Change Authorization": "Not Found"
+            },
+            "evidence": [
+                "[01:42:12] IAM: Administrator login from unfamiliar device.",
+                "[01:48:20] CLOUD: Storage permissions modified.",
+                "[01:56:37] CLOUD: Security logging configuration changed.",
+                "[02:04:15] IAM: New access credential created.",
+                "[02:18:37] SIEM: Unauthorized cloud administration suspected."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Accept the changes because the account has administrator privileges"
+                },
+                {
+                    "id": "block",
+                    "label": "Restrict the account, revoke suspicious credentials, preserve logs, and restore approved security settings"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Restore logging but leave the suspicious administrator session active"
+                }
+            ],
+            "action": "block",
+            "explanation": "Unexpected administrative access combined with security policy changes and reduced logging indicates a potentially compromised cloud account. Containment and evidence preservation should occur before further unauthorized changes can be made."
+        },
+        {
+            "id": 307,
+            "title": "Possible Supply Chain Incident",
+            "category": "Software Security",
+            "difficulty": "Hard",
+            "icon": "📦",
+            "source": "Endpoint Security and Software Inventory",
+            "severity": "High",
+            "alertId": "SOC-3007",
+            "timestamp": "10:51:44",
+            "description": "A recently deployed software update has generated unusual security alerts.",
+            "details": {
+                "Application": "BusinessUtility",
+                "Version": "4.8.2",
+                "Affected Devices": "64",
+                "Digital Signature": "Valid",
+                "Vendor Advisory": "Under Investigation",
+                "Further Deployment": "Paused"
+            },
+            "evidence": [
+                "[09:00:00] PATCH: Approved application update deployed.",
+                "[09:35:17] EDR: Unexpected child processes observed.",
+                "[10:02:45] DNS: New external destinations detected.",
+                "[10:28:19] VENDOR: Potential security issue under investigation.",
+                "[10:51:44] SOC: Further deployment paused."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Resume deployment because the software has a valid digital signature"
+                },
+                {
+                    "id": "block",
+                    "label": "Delete every application supplied by the vendor without assessing impact"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Maintain the deployment pause, analyze affected endpoints, and verify the vendor advisory"
+                }
+            ],
+            "action": "investigate",
+            "explanation": "A valid digital signature does not guarantee that software is safe. The analyst should maintain the deployment pause, investigate affected systems, and coordinate with the vendor before deciding on broader remediation."
+        },
+        {
+            "id": 308,
+            "title": "Disaster Recovery Exercise",
+            "category": "Business Continuity",
+            "difficulty": "Hard",
+            "icon": "💾",
+            "source": "Infrastructure Monitoring",
+            "severity": "Medium",
+            "alertId": "SOC-3008",
+            "timestamp": "04:15:29",
+            "description": "Monitoring systems have detected large data transfers and unusual server activity.",
+            "details": {
+                "Source": "BACKUP-SRV-01",
+                "Destination": "DR-SRV-02",
+                "Transfer Size": "850 GB",
+                "Change Ticket": "CHG-2026-225",
+                "Exercise Status": "Approved",
+                "Encryption": "Enabled"
+            },
+            "evidence": [
+                "[03:00:00] CHANGE MANAGEMENT: Disaster recovery exercise started.",
+                "[03:15:22] BACKUP: Authorized restoration initiated.",
+                "[03:42:18] NETWORK: Large internal data transfer observed.",
+                "[04:02:31] IAM: Approved recovery service account authenticated.",
+                "[04:15:29] SOC: Activity matches documented recovery procedure."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Permit the approved recovery exercise and monitor for unexpected activity"
+                },
+                {
+                    "id": "block",
+                    "label": "Terminate all recovery operations because the transfer is unusually large"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Delete the recovery environment to prevent further alerts"
+                }
+            ],
+            "action": "allow",
+            "explanation": "The activity is consistent with an approved disaster recovery exercise. Allowing the operation while maintaining monitoring supports business continuity and verifies organizational recovery capabilities."
+        },
+        {
+            "id": 309,
+            "title": "Potential Web Application Compromise",
+            "category": "Application Incident Response",
+            "difficulty": "Hard",
+            "icon": "🌐",
+            "source": "Web Application Firewall and SIEM",
+            "severity": "Critical",
+            "alertId": "SOC-3009",
+            "timestamp": "15:22:16",
+            "description": "A public-facing web application is generating correlated application and database security alerts.",
+            "details": {
+                "Application": "Customer Portal",
+                "Server": "WEB-SRV-03",
+                "External Source": "198.51.100.82",
+                "Database Alerts": "18",
+                "WAF Status": "Partial Blocking",
+                "Incident Status": "Active"
+            },
+            "evidence": [
+                "[14:42:17] WAF: Suspicious application requests detected.",
+                "[14:51:28] APPLICATION: Unexpected database errors recorded.",
+                "[15:03:44] DATABASE: Unusual customer record access detected.",
+                "[15:12:31] EDR: Unexpected web server process behavior observed.",
+                "[15:22:16] SIEM: Possible web application compromise identified."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Ignore the incident because some requests were blocked"
+                },
+                {
+                    "id": "block",
+                    "label": "Contain the affected application, preserve logs, restrict suspicious access, and assess database exposure"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Restart the web server without collecting evidence"
+                }
+            ],
+            "action": "block",
+            "explanation": "Correlated application, database, and endpoint alerts suggest that preventive controls may not have stopped all malicious activity. Containment and evidence preservation are necessary to determine the extent of compromise."
+        },
+        {
+            "id": 310,
+            "title": "Unexplained Security Logging Failure",
+            "category": "Security Monitoring",
+            "difficulty": "Hard",
+            "icon": "📋",
+            "source": "SIEM Health Monitoring",
+            "severity": "High",
+            "alertId": "SOC-3010",
+            "timestamp": "12:46:38",
+            "description": "Several critical systems have unexpectedly stopped forwarding security logs.",
+            "details": {
+                "Affected Servers": "5",
+                "Last Received Event": "12:10:04",
+                "Network Connectivity": "Available",
+                "Maintenance Ticket": "Not Found",
+                "Endpoint Status": "Online",
+                "Cause": "Unknown"
+            },
+            "evidence": [
+                "[12:10:04] SIEM: Last security event received.",
+                "[12:18:29] NETWORK: Affected servers remain reachable.",
+                "[12:26:41] MONITOR: Log forwarding services unavailable.",
+                "[12:35:12] IAM: No approved maintenance activity identified.",
+                "[12:46:38] SOC: Security visibility incident opened."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Ignore the missing logs because the servers are still online"
+                },
+                {
+                    "id": "block",
+                    "label": "Erase all affected servers immediately"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Preserve available logs, investigate service changes, and restore verified log forwarding"
+                }
+            ],
+            "action": "investigate",
+            "explanation": "Unexpected logging failures reduce security visibility and may indicate configuration problems or malicious activity. The analyst should investigate the cause, preserve available evidence, and restore reliable monitoring."
+        },
+        {
+            "id": 311,
+            "title": "Possible Business Email Compromise",
+            "category": "Financial Security",
+            "difficulty": "Hard",
+            "icon": "💰",
+            "source": "Email Security and Financial Monitoring",
+            "severity": "Critical",
+            "alertId": "SOC-3011",
+            "timestamp": "14:08:53",
+            "description": "An unusual payment request has been associated with suspicious email account activity.",
+            "details": {
+                "Account": "finance-manager",
+                "Requested Payment": "$48,500",
+                "Recipient": "New External Account",
+                "Approval Status": "Pending",
+                "Mailbox Rule Changes": "2",
+                "Payment Status": "Not Released"
+            },
+            "evidence": [
+                "[12:45:14] IAM: Unfamiliar email account login recorded.",
+                "[13:02:31] EMAIL: New mailbox forwarding rule created.",
+                "[13:24:19] EMAIL: Urgent vendor payment request received.",
+                "[13:48:42] FINANCE: Previously unknown bank account submitted.",
+                "[14:08:53] SIEM: Possible business email compromise detected."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Approve the payment because it came from a manager's account"
+                },
+                {
+                    "id": "block",
+                    "label": "Hold the payment, restrict suspicious sessions, and verify the request through an independent channel"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Reply to the suspicious email to confirm the banking details"
+                }
+            ],
+            "action": "block",
+            "explanation": "Suspicious account activity and unexpected payment instructions are consistent with business email compromise. Holding the payment and independently verifying the request help prevent financial loss."
+        },
+        {
+            "id": 312,
+            "title": "Approved Network Migration",
+            "category": "Network Infrastructure",
+            "difficulty": "Hard",
+            "icon": "🔄",
+            "source": "Network Monitoring and Change Management",
+            "severity": "Medium",
+            "alertId": "SOC-3012",
+            "timestamp": "01:38:22",
+            "description": "Multiple network devices have reported configuration changes and temporary connectivity interruptions.",
+            "details": {
+                "Affected Devices": "12",
+                "Administrator": "network-admin01",
+                "Change Ticket": "CHG-2026-241",
+                "Maintenance Window": "01:00-04:00",
+                "Configuration Backup": "Verified",
+                "Authorization": "Approved"
+            },
+            "evidence": [
+                "[01:00:00] CHANGE MANAGEMENT: Network migration initiated.",
+                "[01:12:14] IAM: Authorized administrator authenticated.",
+                "[01:18:37] NETWORK: Scheduled routing changes detected.",
+                "[01:29:41] MONITOR: Expected connectivity interruptions recorded.",
+                "[01:38:22] SOC: Events match approved migration plan."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Permit the approved migration and monitor service recovery"
+                },
+                {
+                    "id": "block",
+                    "label": "Immediately revoke the authorized network administrator's access"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Restore all previous configurations without coordinating with the migration team"
+                }
+            ],
+            "action": "allow",
+            "explanation": "The changes match an approved network migration. Security monitoring should remain active while the authorized team completes the planned work and verifies service recovery."
+        },
+        {
+            "id": 313,
+            "title": "Suspicious Privileged Service Account",
+            "category": "Privileged Access Management",
+            "difficulty": "Hard",
+            "icon": "👤",
+            "source": "Identity and Endpoint Monitoring",
+            "severity": "High",
+            "alertId": "SOC-3013",
+            "timestamp": "19:12:46",
+            "description": "A service account is being used in a manner inconsistent with its documented purpose.",
+            "details": {
+                "Account": "svc-reporting",
+                "Expected Usage": "Automated Reports",
+                "Observed Usage": "Interactive Login",
+                "Accessed Systems": "4",
+                "Business Authorization": "Unknown",
+                "Session Status": "Active"
+            },
+            "evidence": [
+                "[18:24:11] IAM: Interactive service account login detected.",
+                "[18:38:27] SERVER: Access to an unfamiliar system recorded.",
+                "[18:49:15] EDR: Unusual administrative activity observed.",
+                "[19:02:38] IAM: No matching maintenance request found.",
+                "[19:12:46] SIEM: Service account misuse suspected."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Permit the activity because the service account is authorized"
+                },
+                {
+                    "id": "block",
+                    "label": "Delete every service account in the organization"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Restrict suspicious sessions, verify account ownership, and assess affected systems and service dependencies"
+                }
+            ],
+            "action": "investigate",
+            "explanation": "Service accounts should operate according to their documented purpose. Unexpected interactive access requires investigation and targeted containment while considering legitimate service dependencies."
+        },
+        {
+            "id": 314,
+            "title": "Potential Malware Command and Control",
+            "category": "Threat Hunting",
+            "difficulty": "Hard",
+            "icon": "📡",
+            "source": "DNS Security and Endpoint Detection",
+            "severity": "Critical",
+            "alertId": "SOC-3014",
+            "timestamp": "16:52:39",
+            "description": "Several workstations are communicating with infrastructure identified as malicious.",
+            "details": {
+                "Affected Endpoints": "3",
+                "Destination": "system-sync.example",
+                "Threat Intelligence": "Confirmed Malicious",
+                "Connection Pattern": "Periodic",
+                "Endpoint Status": "Connected",
+                "Incident Confidence": "High"
+            },
+            "evidence": [
+                "[16:02:14] DNS: Repeated queries to suspicious destination.",
+                "[16:18:37] FIREWALL: Periodic outbound connections detected.",
+                "[16:28:19] EDR: Unknown background process observed.",
+                "[16:42:11] THREAT INTELLIGENCE: Destination confirmed malicious.",
+                "[16:52:39] SIEM: Potential coordinated malware infection identified."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Allow the connections because no files have been visibly damaged"
+                },
+                {
+                    "id": "block",
+                    "label": "Block malicious communications, isolate affected endpoints, and investigate additional exposure"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Wait for another endpoint to generate the same alert before containing the threat"
+                }
+            ],
+            "action": "block",
+            "explanation": "Confirmed malicious infrastructure combined with periodic connections and suspicious endpoint behavior provides strong evidence of infection. Immediate containment helps prevent additional compromise while investigators determine the incident scope."
+        },
+        {
+            "id": 315,
+            "title": "Authorized Security Monitoring Update",
+            "category": "Security Operations",
+            "difficulty": "Hard",
+            "icon": "🛡️",
+            "source": "SIEM and Endpoint Management",
+            "severity": "Medium",
+            "alertId": "SOC-3015",
+            "timestamp": "05:42:18",
+            "description": "Security monitoring agents across multiple servers have restarted following a software deployment.",
+            "details": {
+                "Affected Servers": "24",
+                "Deployment": "Security Agent Update",
+                "Change Ticket": "CHG-2026-252",
+                "Publisher Signature": "Verified",
+                "Monitoring Status": "Restored",
+                "Authorization": "Approved"
+            },
+            "evidence": [
+                "[05:00:00] CHANGE MANAGEMENT: Security agent update started.",
+                "[05:12:19] PATCH: Verified software package installed.",
+                "[05:24:31] MONITOR: Expected agent restarts detected.",
+                "[05:35:42] SIEM: Log forwarding restored.",
+                "[05:42:18] SOC: Deployment matches approved maintenance activity."
+            ],
+            "options": [
+                {
+                    "id": "allow",
+                    "label": "Accept the authorized update and verify continued monitoring coverage"
+                },
+                {
+                    "id": "block",
+                    "label": "Remove the updated security agents from all servers"
+                },
+                {
+                    "id": "investigate",
+                    "label": "Disable security monitoring because the agents restarted"
+                }
+            ],
+            "action": "allow",
+            "explanation": "The agent restarts were expected during an authorized software update. Verifying that monitoring and log forwarding have resumed ensures continued security visibility."
+        }
+    ]
+}

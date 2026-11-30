@@ -1,0 +1,1411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Cyber Defender is an educational cybersecurity game featuring three progressive levels, realistic security alerts, incident response, and security log analysis.">
+
+    <meta name="author" content="Nicholas Laskoski">
+
+    <title>Cyber Defender | Assignment 14</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- Website Header -->
+
+    <header class="site-header">
+
+        <div class="header-content">
+
+            <h1>🛡️ CYBER DEFENDER</h1>
+
+            <p>Network Defense Simulator</p>
+
+            <span class="version-badge">
+                VERSION 2.0 | ASSIGNMENT 14
+            </span>
+
+        </div>
+
+    </header>
+
+    <!-- Navigation -->
+
+    <nav aria-label="Main navigation">
+
+        <ul>
+
+            <li>
+                <a href="../index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="../about.html">About Me</a>
+            </li>
+
+            <li>
+                <a href="../assignments.html">
+                    My Assignments
+                </a>
+            </li>
+
+            <li>
+                <a href="../assignment13/index.html">
+                    Original Prototype
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <main class="game-container">
+
+        <!-- ====================================== -->
+        <!-- START SCREEN -->
+        <!-- ====================================== -->
+
+        <section id="start-screen" class="panel start-panel">
+
+            <div class="mission-icon">🛡️</div>
+
+            <p class="eyebrow">
+                CYBERSECURITY TRAINING PROGRAM
+            </p>
+
+            <h2>Welcome, Security Analyst</h2>
+
+            <p class="intro-text">
+
+                Your organization depends on you to protect
+                its computer systems, employees, and sensitive
+                information from cybersecurity threats.
+
+                Complete three progressive training levels
+                to become an Elite Cyber Defender.
+
+            </p>
+
+            <!-- Campaign Statistics -->
+
+            <div class="campaign-overview">
+
+                <div class="overview-card">
+
+                    <span>TRAINING LEVELS</span>
+
+                    <strong>3</strong>
+
+                </div>
+
+                <div class="overview-card">
+
+                    <span>SECURITY SCENARIOS</span>
+
+                    <strong>45</strong>
+
+                </div>
+
+                <div class="overview-card">
+
+                    <span>CAMPAIGN ROUNDS</span>
+
+                    <strong>30</strong>
+
+                </div>
+
+                <div class="overview-card">
+
+                    <span>MAXIMUM SCORE</span>
+
+                    <strong>3,000</strong>
+
+                </div>
+
+            </div>
+
+            <!-- Level Selection -->
+
+            <h2 class="section-heading">
+                Select Your Training Level
+            </h2>
+
+            <div class="level-grid">
+
+                <!-- Level 1 -->
+
+                <article class="level-card level-one">
+
+                    <div class="level-icon">🛡️</div>
+
+                    <span class="level-label">
+                        LEVEL 1
+                    </span>
+
+                    <h3>Cybersecurity Fundamentals</h3>
+
+                    <span class="level-difficulty beginner">
+                        BEGINNER
+                    </span>
+
+                    <p>
+
+                        Learn basic cybersecurity concepts
+                        by identifying legitimate activity,
+                        suspicious behavior, and common
+                        security threats.
+
+                    </p>
+
+                    <ul>
+
+                        <li>Original prototype gameplay</li>
+
+                        <li>10 randomized security events</li>
+
+                        <li>Allow, Block, or Investigate</li>
+
+                        <li>Immediate educational feedback</li>
+
+                    </ul>
+
+                    <button
+                        id="level1-button"
+                        class="level-button"
+                        data-level="1"
+                        type="button"
+                        disabled>
+
+                        START LEVEL 1
+
+                    </button>
+
+                </article>
+
+                <!-- Level 2 -->
+
+                <article class="level-card level-two">
+
+                    <div class="level-icon">🖥️</div>
+
+                    <span class="level-label">
+                        LEVEL 2
+                    </span>
+
+                    <h3>Security Operations Analyst</h3>
+
+                    <span class="level-difficulty intermediate">
+                        INTERMEDIATE
+                    </span>
+
+                    <p>
+
+                        Work inside a simulated Security
+                        Operations Center and respond to
+                        realistic cybersecurity alerts
+                        and technical security information.
+
+                    </p>
+
+                    <ul>
+
+                        <li>Realistic security notifications</li>
+
+                        <li>Firewall and endpoint alerts</li>
+
+                        <li>Technical incident information</li>
+
+                        <li>Incident-specific response actions</li>
+
+                    </ul>
+
+                    <button
+                        id="level2-button"
+                        class="level-button"
+                        data-level="2"
+                        type="button"
+                        disabled>
+
+                        START LEVEL 2
+
+                    </button>
+
+                </article>
+
+                <!-- Level 3 -->
+
+                <article class="level-card level-three">
+
+                    <div class="level-icon">🚨</div>
+
+                    <span class="level-label">
+                        LEVEL 3
+                    </span>
+
+                    <h3>Incident Response Specialist</h3>
+
+                    <span class="level-difficulty advanced">
+                        ADVANCED
+                    </span>
+
+                    <p>
+
+                        Investigate complex cybersecurity
+                        incidents by analyzing evidence
+                        from multiple security systems
+                        and correlating security events.
+
+                    </p>
+
+                    <ul>
+
+                        <li>Correlated security alerts</li>
+
+                        <li>Chronological incident timelines</li>
+
+                        <li>Multiple sources of evidence</li>
+
+                        <li>Advanced incident response</li>
+
+                    </ul>
+
+                    <button
+                        id="level3-button"
+                        class="level-button"
+                        data-level="3"
+                        type="button"
+                        disabled>
+
+                        START LEVEL 3
+
+                    </button>
+
+                </article>
+
+            </div>
+
+            <!-- Campaign Button -->
+
+            <div class="campaign-start">
+
+                <h3>Complete the Full Training Campaign</h3>
+
+                <p>
+
+                    Begin with cybersecurity fundamentals
+                    and progress through all three levels
+                    to earn your final performance ranking.
+
+                </p>
+
+                <button
+                    id="start-button"
+                    class="primary-button"
+                    type="button"
+                    disabled>
+
+                    START FULL CAMPAIGN
+
+                </button>
+
+            </div>
+
+            <!-- Instructions -->
+
+            <div class="instructions-panel">
+
+                <h3>Mission Instructions</h3>
+
+                <ol>
+
+                    <li>
+                        Select a training level or begin
+                        the full campaign.
+                    </li>
+
+                    <li>
+                        Review each security event and
+                        examine the available evidence.
+                    </li>
+
+                    <li>
+                        Select the most appropriate
+                        cybersecurity response.
+                    </li>
+
+                    <li>
+                        Correct decisions award 100 points.
+                    </li>
+
+                    <li>
+                        Incorrect decisions reduce network
+                        health by 20 percentage points.
+                    </li>
+
+                    <li>
+                        Complete 10 security events while
+                        maintaining network health above 0%.
+                    </li>
+
+                    <li>
+                        During the full campaign, successfully
+                        complete each level to advance.
+                        Network health resets to 100% at
+                        the beginning of each new level.
+                    </li>
+
+                    <li>
+                        Review your results and educational
+                        feedback after completing a mission.
+                    </li>
+
+                </ol>
+
+                <p class="keyboard-note">
+
+                    Keyboard controls: Press 1, 2, or 3
+                    to select the corresponding response.
+
+                </p>
+
+            </div>
+
+            <p
+                id="loading-status"
+                class="loading-status"
+                role="status">
+
+                Initializing security scenario databases...
+
+            </p>
+
+        </section>
+
+        <!-- ====================================== -->
+        <!-- GAME SCREEN -->
+        <!-- ====================================== -->
+
+        <section id="game-screen" hidden>
+
+            <!-- Current Level Information -->
+
+            <div class="panel current-level-panel">
+
+                <div>
+
+                    <p class="eyebrow">
+                        ACTIVE TRAINING MISSION
+                    </p>
+
+                    <h2 id="current-level-title">
+                        Level 1 - Cybersecurity Fundamentals
+                    </h2>
+
+                    <p id="current-level-description">
+
+                        Identify common cybersecurity threats.
+
+                    </p>
+
+                </div>
+
+                <span
+                    id="game-mode"
+                    class="mode-badge">
+
+                    TRAINING MODE
+
+                </span>
+
+            </div>
+
+            <!-- Campaign Progress -->
+
+            <div class="panel campaign-progress-panel">
+
+                <h3>Training Progress</h3>
+
+                <div class="campaign-steps">
+
+                    <div
+                        id="progress-level1"
+                        class="campaign-step">
+
+                        <span>01</span>
+
+                        <strong>Fundamentals</strong>
+
+                    </div>
+
+                    <div
+                        id="progress-level2"
+                        class="campaign-step">
+
+                        <span>02</span>
+
+                        <strong>SOC Analyst</strong>
+
+                    </div>
+
+                    <div
+                        id="progress-level3"
+                        class="campaign-step">
+
+                        <span>03</span>
+
+                        <strong>Incident Response</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Scoreboard -->
+
+            <div class="scoreboard">
+
+                <div class="stat-card">
+
+                    <span>LEVEL SCORE</span>
+
+                    <strong id="score">0</strong>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>NETWORK HEALTH</span>
+
+                    <strong id="health">100%</strong>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>SECURITY EVENT</span>
+
+                    <strong id="round">1 / 10</strong>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>ACCURACY</span>
+
+                    <strong id="accuracy">0%</strong>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <span>TOTAL SCORE</span>
+
+                    <strong id="campaign-score">0</strong>
+
+                </div>
+
+            </div>
+
+            <!-- Network Health Monitor -->
+
+            <div class="panel health-panel">
+
+                <div class="health-heading">
+
+                    <h3>Network Integrity Monitor</h3>
+
+                    <span id="health-status">
+                        SECURE
+                    </span>
+
+                </div>
+
+                <div
+                    id="health-progress"
+                    class="health-progress"
+                    role="progressbar"
+                    aria-label="Network health"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="100">
+
+                    <div
+                        id="health-bar"
+                        class="health-bar">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Animated Network Monitor -->
+
+            <div class="panel network-panel">
+
+                <h3>Live Network Monitor</h3>
+
+                <div class="network-diagram">
+
+                    <div class="network-node">
+
+                        <span
+                            id="incoming-icon"
+                            class="node-icon">
+
+                            📡
+
+                        </span>
+
+                        <span>Incoming Event</span>
+
+                    </div>
+
+                    <div class="network-connection">
+
+                        <div class="data-packet"></div>
+
+                    </div>
+
+                    <div class="network-node">
+
+                        <span
+                            id="firewall-icon"
+                            class="node-icon">
+
+                            🛡️
+
+                        </span>
+
+                        <span>Security Gateway</span>
+
+                    </div>
+
+                    <div class="network-connection">
+
+                        <div class="data-packet"></div>
+
+                    </div>
+
+                    <div class="network-node">
+
+                        <span class="node-icon">
+
+                            🖥️
+
+                        </span>
+
+                        <span>Protected Network</span>
+
+                    </div>
+
+                </div>
+
+                <p
+                    id="network-message"
+                    class="network-message"
+                    aria-live="polite">
+
+                    Monitoring incoming network activity...
+
+                </p>
+
+            </div>
+
+            <!-- ================================== -->
+            <!-- LEVEL 1 SCENARIO PANEL -->
+            <!-- ================================== -->
+
+            <article
+                id="basic-scenario-panel"
+                class="panel scenario-panel">
+
+                <div class="scenario-header">
+
+                    <span class="eyebrow">
+
+                        INCOMING SECURITY EVENT
+
+                    </span>
+
+                    <span
+                        id="scenario-difficulty"
+                        class="difficulty-badge">
+
+                        EASY
+
+                    </span>
+
+                </div>
+
+                <div
+                    id="scenario-icon"
+                    class="scenario-icon">
+
+                    📧
+
+                </div>
+
+                <h2 id="scenario-title">
+
+                    Security Event
+
+                </h2>
+
+                <p
+                    id="scenario-category"
+                    class="scenario-category">
+
+                    Category
+
+                </p>
+
+                <p
+                    id="scenario-description"
+                    class="scenario-description">
+
+                    Review the incoming security event.
+
+                </p>
+
+            </article>
+
+            <!-- ================================== -->
+            <!-- LEVEL 2 AND LEVEL 3 SOC INTERFACE -->
+            <!-- ================================== -->
+
+            <article
+                id="soc-panel"
+                class="panel soc-panel"
+                hidden>
+
+                <!-- SOC Header -->
+
+                <div class="soc-toolbar">
+
+                    <div>
+
+                        <span class="eyebrow">
+
+                            SECURITY OPERATIONS CENTER
+
+                        </span>
+
+                        <h3>Incident Management Console</h3>
+
+                    </div>
+
+                    <span class="online-status">
+
+                        ● MONITORING ACTIVE
+
+                    </span>
+
+                </div>
+
+                <!-- Security Alert -->
+
+                <div
+                    id="security-alert"
+                    class="security-alert">
+
+                    <div class="alert-header">
+
+                        <div>
+
+                            <span
+                                id="alert-source"
+                                class="alert-source">
+
+                                Security Monitoring System
+
+                            </span>
+
+                            <h2 id="alert-title">
+
+                                Security Alert
+
+                            </h2>
+
+                        </div>
+
+                        <span
+                            id="alert-severity"
+                            class="severity-badge">
+
+                            HIGH
+
+                        </span>
+
+                    </div>
+
+                    <div class="alert-metadata">
+
+                        <span>
+
+                            Alert ID:
+
+                            <strong id="alert-id">
+                                --
+                            </strong>
+
+                        </span>
+
+                        <span>
+
+                            Detected:
+
+                            <strong id="alert-time">
+                                --
+                            </strong>
+
+                        </span>
+
+                        <span>
+
+                            Status:
+
+                            <strong id="alert-status">
+                                OPEN
+                            </strong>
+
+                        </span>
+
+                    </div>
+
+                    <p id="alert-description">
+
+                        Review the security notification.
+
+                    </p>
+
+                </div>
+
+                <!-- Technical Incident Information -->
+
+                <div class="incident-details-panel">
+
+                    <h3>Technical Event Details</h3>
+
+                    <div class="table-container">
+
+                        <table class="incident-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">
+                                        Event Property
+                                    </th>
+
+                                    <th scope="col">
+                                        Recorded Value
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="incident-details">
+
+                                <!-- Generated by JavaScript -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- Level 2 Evidence -->
+
+                <div
+                    id="evidence-panel"
+                    class="evidence-panel">
+
+                    <h3>Analyst Evidence</h3>
+
+                    <ul id="evidence-list">
+
+                        <!-- Generated by JavaScript -->
+
+                    </ul>
+
+                </div>
+
+                <!-- Level 3 Incident Timeline -->
+
+                <div
+                    id="timeline-panel"
+                    class="timeline-panel"
+                    hidden>
+
+                    <div class="timeline-header">
+
+                        <h3>Correlated Security Event Logs</h3>
+
+                        <span class="terminal-label">
+
+                            SIEM EVENT CONSOLE
+
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="incident-timeline"
+                        class="terminal-window"
+                        role="region"
+                        aria-label="Security event timeline"
+                        tabindex="0">
+
+                        <!-- Generated by JavaScript -->
+
+                    </div>
+
+                </div>
+
+                <p class="simulation-notice">
+
+                    TRAINING SIMULATION — All security
+                    events, identities, and technical
+                    information are fictional.
+
+                </p>
+
+            </article>
+
+            <!-- ================================== -->
+            <!-- PLAYER RESPONSE OPTIONS -->
+            <!-- ================================== -->
+
+            <section class="panel response-panel">
+
+                <h3 id="response-heading">
+
+                    Select Your Security Response
+
+                </h3>
+
+                <p id="response-instructions">
+
+                    Choose the most appropriate action
+                    for the current security event.
+
+                </p>
+
+                <div
+                    id="action-buttons"
+                    class="action-buttons">
+
+                    <button
+                        id="allow-button"
+                        class="action-button allow-button"
+                        data-action="allow"
+                        type="button">
+
+                        <span class="shortcut">1</span>
+
+                        <span id="allow-label">
+                            ✓ ALLOW
+                        </span>
+
+                    </button>
+
+                    <button
+                        id="block-button"
+                        class="action-button block-button"
+                        data-action="block"
+                        type="button">
+
+                        <span class="shortcut">2</span>
+
+                        <span id="block-label">
+                            ⛔ BLOCK
+                        </span>
+
+                    </button>
+
+                    <button
+                        id="investigate-button"
+                        class="action-button investigate-button"
+                        data-action="investigate"
+                        type="button">
+
+                        <span class="shortcut">3</span>
+
+                        <span id="investigate-label">
+                            🔍 INVESTIGATE
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Educational Feedback -->
+
+            <section
+                id="feedback-panel"
+                class="panel feedback-panel"
+                aria-live="polite"
+                hidden>
+
+                <h3 id="feedback-title">
+
+                    Decision Results
+
+                </h3>
+
+                <p id="feedback-result"></p>
+
+                <div class="explanation-box">
+
+                    <h4>Analyst Explanation</h4>
+
+                    <p id="feedback-explanation"></p>
+
+                </div>
+
+                <button
+                    id="next-button"
+                    class="primary-button"
+                    type="button">
+
+                    NEXT SECURITY EVENT
+
+                </button>
+
+            </section>
+
+            <!-- Security Activity Log -->
+
+            <section class="panel activity-panel">
+
+                <div class="activity-heading">
+
+                    <h3>Security Activity Log</h3>
+
+                    <span class="online-status">
+
+                        ● LIVE
+
+                    </span>
+
+                </div>
+
+                <ul
+                    id="activity-log"
+                    class="activity-log">
+
+                    <li class="info">
+
+                        System initialized.
+
+                    </li>
+
+                </ul>
+
+            </section>
+
+            <!-- Game Controls -->
+
+            <div class="game-controls">
+
+                <button
+                    id="restart-button"
+                    class="secondary-button"
+                    type="button">
+
+                    RESTART MISSION
+
+                </button>
+
+                <button
+                    id="exit-button"
+                    class="secondary-button"
+                    type="button">
+
+                    RETURN TO LEVEL SELECTION
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ====================================== -->
+        <!-- RESULTS SCREEN -->
+        <!-- ====================================== -->
+
+        <section
+            id="results-screen"
+            class="panel results-panel"
+            hidden>
+
+            <div
+                id="result-icon"
+                class="result-icon">
+
+                🏆
+
+            </div>
+
+            <p class="eyebrow">
+
+                MISSION PERFORMANCE REPORT
+
+            </p>
+
+            <h2 id="result-title">
+
+                Mission Complete
+
+            </h2>
+
+            <p id="result-message">
+
+                Review your cybersecurity performance.
+
+            </p>
+
+            <!-- Level Statistics -->
+
+            <div class="results-grid">
+
+                <div class="result-stat">
+
+                    <span>LEVEL SCORE</span>
+
+                    <strong id="final-score">0</strong>
+
+                </div>
+
+                <div class="result-stat">
+
+                    <span>ACCURACY</span>
+
+                    <strong id="final-accuracy">0%</strong>
+
+                </div>
+
+                <div class="result-stat">
+
+                    <span>CORRECT DECISIONS</span>
+
+                    <strong id="final-correct">0</strong>
+
+                </div>
+
+                <div class="result-stat">
+
+                    <span>INCORRECT DECISIONS</span>
+
+                    <strong id="final-incorrect">0</strong>
+
+                </div>
+
+                <div class="result-stat">
+
+                    <span>NETWORK HEALTH</span>
+
+                    <strong id="final-health">100%</strong>
+
+                </div>
+
+                <div class="result-stat">
+
+                    <span>HIGH SCORE</span>
+
+                    <strong id="high-score">0</strong>
+
+                </div>
+
+            </div>
+
+            <!-- Campaign Results -->
+
+            <div
+                id="campaign-results"
+                class="campaign-results"
+                hidden>
+
+                <h3>Campaign Performance</h3>
+
+                <div class="results-grid">
+
+                    <div class="result-stat">
+
+                        <span>TOTAL CAMPAIGN SCORE</span>
+
+                        <strong id="final-campaign-score">
+
+                            0 / 3000
+
+                        </strong>
+
+                    </div>
+
+                    <div class="result-stat">
+
+                        <span>LEVELS COMPLETED</span>
+
+                        <strong id="levels-completed">
+
+                            0 / 3
+
+                        </strong>
+
+                    </div>
+
+                    <div class="result-stat">
+
+                        <span>OVERALL ACCURACY</span>
+
+                        <strong id="campaign-accuracy">
+
+                            0%
+
+                        </strong>
+
+                    </div>
+
+                    <div class="result-stat">
+
+                        <span>CAMPAIGN HIGH SCORE</span>
+
+                        <strong id="campaign-high-score">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Performance Ranking -->
+
+            <div class="rank-panel">
+
+                <span>YOUR PERFORMANCE RANK</span>
+
+                <h3 id="performance-rank">
+
+                    Security Trainee
+
+                </h3>
+
+            </div>
+
+            <!-- Mission Review -->
+
+            <div class="mission-review-panel">
+
+                <h3>Security Decision Review</h3>
+
+                <p>
+
+                    Review your decisions and learn why
+                    each security response was appropriate
+                    or inappropriate.
+
+                </p>
+
+                <div id="mission-review">
+
+                    <!-- Generated by JavaScript -->
+
+                </div>
+
+            </div>
+
+            <!-- Results Controls -->
+
+            <div class="results-controls">
+
+                <button
+                    id="next-level-button"
+                    class="primary-button"
+                    type="button"
+                    hidden>
+
+                    CONTINUE TO NEXT LEVEL
+
+                </button>
+
+                <button
+                    id="play-again-button"
+                    class="primary-button"
+                    type="button">
+
+                    PLAY AGAIN
+
+                </button>
+
+                <button
+                    id="instructions-button"
+                    class="secondary-button"
+                    type="button">
+
+                    RETURN TO LEVEL SELECTION
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- ====================================== -->
+        <!-- ABOUT THE GAME -->
+        <!-- ====================================== -->
+
+        <section class="panel about-game">
+
+            <h2>About Cyber Defender</h2>
+
+            <p>
+
+                Cyber Defender is an original educational
+                cybersecurity game developed for COP4813
+                Web Programming.
+
+                The game teaches players how to recognize
+                cybersecurity threats, interpret security
+                alerts, and make appropriate incident
+                response decisions.
+
+            </p>
+
+            <h3>Improvements from Assignment 13</h3>
+
+            <p>
+
+                Based on instructor feedback, the original
+                prototype has been expanded into three
+                progressive training levels.
+
+                Level 1 retains the original cybersecurity
+                fundamentals gameplay. Level 2 introduces
+                realistic security notifications and
+                technical event information. Level 3
+                requires players to correlate multiple
+                security logs and investigate complex
+                cybersecurity incidents.
+
+            </p>
+
+            <h3>Learning Objectives</h3>
+
+            <ul>
+
+                <li>
+                    Recognize common cybersecurity threats.
+                </li>
+
+                <li>
+                    Distinguish authorized network activity
+                    from suspicious behavior.
+                </li>
+
+                <li>
+                    Interpret realistic security alerts.
+                </li>
+
+                <li>
+                    Analyze firewall, authentication,
+                    endpoint, and network monitoring logs.
+                </li>
+
+                <li>
+                    Correlate evidence from multiple
+                    security systems.
+                </li>
+
+                <li>
+                    Apply appropriate incident response
+                    and containment techniques.
+                </li>
+
+            </ul>
+
+            <h3>Development Technologies</h3>
+
+            <div class="technology-list">
+
+                <span>HTML5</span>
+
+                <span>CSS3</span>
+
+                <span>JavaScript</span>
+
+                <span>JSON</span>
+
+                <span>Local Storage</span>
+
+                <span>Responsive Design</span>
+
+                <span>GitHub Pages</span>
+
+            </div>
+
+            <p class="simulation-notice">
+
+                This application is an educational
+                simulation. It does not monitor real
+                networks or perform actual cybersecurity
+                actions.
+
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+
+            Cyber Defender: Network Defense Simulator
+
+        </p>
+
+        <p>
+
+            Created by Nicholas Laskoski
+
+        </p>
+
+        <p>
+
+            COP4813 Web Programming |
+            Assignment 14 - Game Part 2
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
